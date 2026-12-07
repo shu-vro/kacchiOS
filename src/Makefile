@@ -5,6 +5,8 @@ ifneq ($(shell command -v i686-elf-gcc 2>/dev/null),)
 CC = i686-elf-gcc
 LD = i686-elf-ld
 AS = i686-elf-as
+else ifeq ($(shell uname -s),Darwin)
+$(error i686-elf-gcc not found. Run: brew install i686-elf-gcc i686-elf-binutils)
 else
 CC = gcc
 LD = ld
